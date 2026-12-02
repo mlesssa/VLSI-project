@@ -1,0 +1,18 @@
+* Melissa_Pereira-2025112001 dff_clkq (post-layout)
+.include TSMC_180nm.txt
+.include cells_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Xff d clk q tspc_dff
+Xl q ql inv_min
+Vclk clk gnd pulse(0 1.8 1n 30p 30p 1n 2n)
+Vd d gnd pwl(0 0 2.0n 0 2.03n 1.8 4.0n 1.8 4.03n 0)
+
+.control
+tran 2p 6n
+meas tran tcq_lh trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 rise=1
+meas tran tcq_hl trig v(clk) val=0.9 rise=3 targ v(q) val=0.9 fall=last
+set wr_singlescale
+wrdata dff_clkq_lay.txt v(clk) v(d) v(q)
+.endc
+.end

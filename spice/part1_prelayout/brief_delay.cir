@@ -1,0 +1,62 @@
+* Melissa_Pereira-2025112001 brief measurement (sch)
+.include TSMC_180nm.txt
+.include cells.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+* ---- clock fork
+Vclk clk_in gnd pulse(0 1.8 0 3.000e-11 3.000e-11 3.3000e-10 7.2000e-10)
+Xfork clk_in clk clkb vddf clkfork
+Vfork vddf gnd 1.8
+* ---- input registers
+Xfa0 ai0 clk a0 tspc_dff
+Xfb0 bi0 clk b0 tspc_dff
+Xfa1 ai1 clk a1 tspc_dff
+Xfb1 bi1 clk b1 tspc_dff
+Xfa2 ai2 clk a2 tspc_dff
+Xfb2 bi2 clk b2 tspc_dff
+Xfa3 ai3 clk a3 tspc_dff
+Xfb3 bi3 clk b3 tspc_dff
+Xfc ci clk c0 tspc_dff
+* ---- P/G stage
+Xpg0 a0 b0 g0 t0 p0 np0 pg_bit
+Xpg1 a1 b1 g1 t1 p1 np1 pg_bit
+Xpg2 a2 b2 g2 t2 p2 np2 pg_bit
+Xpg3 a3 b3 g3 t3 p3 np3 pg_bit
+* ---- domino carry network (evaluate on clkb)
+Xcla g0 g1 g2 g3 t0 t1 t2 t3 c0 clkb c1 c2 c3 c4 carry_dom
+* ---- sum block
+Xs0 p0 np0 c0 sum0 sum_bit
+Xs1 p1 np1 c1 sum1 sum_bit
+Xs2 p2 np2 c2 sum2 sum_bit
+Xs3 p3 np3 c3 sum3 sum_bit
+* ---- output registers (+ 20/10 lambda inverter load on each sum bit)
+Xfs0 sum0 clk S0 tspc_dff
+Xld0 S0 ld0 inv_load
+Xfs1 sum1 clk S1 tspc_dff
+Xld1 S1 ld1 inv_load
+Xfs2 sum2 clk S2 tspc_dff
+Xld2 S2 ld2 inv_load
+Xfs3 sum3 clk S3 tspc_dff
+Xld3 S3 ld3 inv_load
+Xfco c4 clk COUT tspc_dff
+Xldc COUT ldc inv_min
+Vai0 ai0 gnd pwl(0 0 6.71000e-10 0.0 7.01000e-10 1.8)
+Vai1 ai1 gnd pwl(0 0 6.71000e-10 0.0 7.01000e-10 1.8)
+Vai2 ai2 gnd pwl(0 0 6.71000e-10 0.0 7.01000e-10 1.8)
+Vai3 ai3 gnd pwl(0 0 6.71000e-10 0.0 7.01000e-10 1.8)
+Vbi0 bi0 gnd pwl(0 0)
+Vbi1 bi1 gnd pwl(0 0)
+Vbi2 bi2 gnd pwl(0 0)
+Vbi3 bi3 gnd pwl(0 0)
+Vci ci gnd pwl(0 0 1.39100e-09 0.0 1.42100e-09 1.8 2.11100e-09 1.8 2.14100e-09 0.0 2.83100e-09 0.0 2.86100e-09 1.8 3.55100e-09 1.8 3.58100e-09 0.0 4.27100e-09 0.0 4.30100e-09 1.8 4.99100e-09 1.8 5.02100e-09 0.0 5.71100e-09 0.0 5.74100e-09 1.8 6.43100e-09 1.8 6.46100e-09 0.0 7.15100e-09 0.0 7.18100e-09 1.8 7.87100e-09 1.8 7.90100e-09 0.0 8.59100e-09 0.0 8.62100e-09 1.8 9.31100e-09 1.8 9.34100e-09 0.0 1.00310e-08 0.0 1.00610e-08 1.8 1.07510e-08 1.8 1.07810e-08 0.0 1.14710e-08 0.0 1.15010e-08 1.8)
+.control
+tran 2p 1.3680e-08
+meas tran s0 trig v(clk) val=0.9 rise=11 targ v(sum0) val=0.9 fall=1 td=7.2000e-09
+meas tran s1 trig v(clkb) val=0.9 rise=11 targ v(sum1) val=0.9 fall=1 td=7.2000e-09
+meas tran s2 trig v(clkb) val=0.9 rise=11 targ v(sum2) val=0.9 fall=1 td=7.2000e-09
+meas tran s3 trig v(clkb) val=0.9 rise=11 targ v(sum3) val=0.9 fall=1 td=7.2000e-09
+meas tran c4 trig v(clkb) val=0.9 rise=11 targ v(c4) val=0.9 rise=1 td=7.2000e-09
+meas tran c0q trig v(clk) val=0.9 rise=11 targ v(c0) val=0.9 rise=1 td=7.2000e-09
+
+.endc
+.end

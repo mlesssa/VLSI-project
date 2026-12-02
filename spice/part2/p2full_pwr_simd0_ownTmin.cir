@@ -1,0 +1,43 @@
+* Melissa_Pereira-2025112001 Part II full post-layout simd mode 0, own Tmin period 2178 ps (50 % duty)
+.include TSMC_180nm.txt
+.include cells_p2.sub
+.include ../../magic/part2/simd8_top_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Vfork vddfork gnd 1.8
+Vclk clk_in gnd pulse(0 1.8 0 3.000e-11 3.000e-11 1.0590e-09 2.1780e-09)
+X1 COUT COUTLO S0 S1 S2 S3 S4 S5 S6 S7 ai0 ai1 ai2 ai3 ai4 ai5 ai6 ai7 bi0 bi1 bi2 bi3 bi4 bi5 bi6 bi7 c0 c4 c8 cg ci clk clk_in clkb mode sum0 sum1 sum2 sum3 sum4 sum5 sum6 sum7 vdd gnd vddfork simd8_top
+Vmode mode gnd 0.0
+Xld0 S0 ld0 inv_load
+Xld1 S1 ld1 inv_load
+Xld2 S2 ld2 inv_load
+Xld3 S3 ld3 inv_load
+Xld4 S4 ld4 inv_load
+Xld5 S5 ld5 inv_load
+Xld6 S6 ld6 inv_load
+Xld7 S7 ld7 inv_load
+Xldc COUT ldc inv_min
+Xldl COUTLO ldl inv_min
+Vai0 ai0 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai1 ai1 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai2 ai2 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai3 ai3 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai4 ai4 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai5 ai5 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai6 ai6 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vai7 ai7 gnd pwl(0 0 1.465794e-09 0.0 1.495794e-09 1.8)
+Vbi0 bi0 gnd pwl(0 0)
+Vbi1 bi1 gnd pwl(0 0)
+Vbi2 bi2 gnd pwl(0 0)
+Vbi3 bi3 gnd pwl(0 0)
+Vbi4 bi4 gnd pwl(0 0)
+Vbi5 bi5 gnd pwl(0 0)
+Vbi6 bi6 gnd pwl(0 0)
+Vbi7 bi7 gnd pwl(0 0)
+Vci ci gnd pwl(0 0 3.645972e-09 0.0 3.675972e-09 1.8 5.823972e-09 1.8 5.853972e-09 0.0 8.001972e-09 0.0 8.031972e-09 1.8 1.017997e-08 1.8 1.020997e-08 0.0 1.235797e-08 0.0 1.238797e-08 1.8 1.453597e-08 1.8 1.456597e-08 0.0 1.671397e-08 0.0 1.674397e-08 1.8 1.889197e-08 1.8 1.892197e-08 0.0 2.106997e-08 0.0 2.109997e-08 1.8 2.324797e-08 1.8 2.327797e-08 0.0 2.542597e-08 0.0 2.545597e-08 1.8 2.760397e-08 1.8 2.763397e-08 0.0 2.978197e-08 0.0 2.981197e-08 1.8 3.195997e-08 1.8 3.198997e-08 0.0 3.413797e-08 0.0 3.416797e-08 1.8 3.631597e-08 1.8 3.634597e-08 0.0 3.849397e-08 0.0 3.852397e-08 1.8 4.067197e-08 1.8 4.070197e-08 0.0 4.284997e-08 0.0 4.287997e-08 1.8 4.502797e-08 1.8 4.505797e-08 0.0 4.720597e-08 0.0 4.723597e-08 1.8 4.938397e-08 1.8 4.941397e-08 0.0 5.156197e-08 0.0 5.159197e-08 1.8 5.373997e-08 1.8 5.376997e-08 0.0 5.591797e-08 0.0 5.594797e-08 1.8 5.809597e-08 1.8 5.812597e-08 0.0 6.027397e-08 0.0 6.030397e-08 1.8 6.245197e-08 1.8 6.248197e-08 0.0 6.462997e-08 0.0 6.465997e-08 1.8 6.680797e-08 1.8 6.683797e-08 0.0 6.898597e-08 0.0 6.901597e-08 1.8 7.116397e-08 1.8 7.119397e-08 0.0 7.334197e-08 0.0 7.337197e-08 1.8 7.551997e-08 1.8 7.554997e-08 0.0 7.769797e-08 0.0 7.772797e-08 1.8 7.987597e-08 1.8 7.990597e-08 0.0 8.205397e-08 0.0 8.208397e-08 1.8 8.423197e-08 1.8 8.426197e-08 0.0 8.640997e-08 0.0 8.643997e-08 1.8)
+.control
+tran 2p 8.0500e-08
+meas tran icore avg i(Vdd) from=9.088794e-09 to=3.086879e-08
+meas tran ifork avg i(Vfork) from=9.088794e-09 to=3.086879e-08
+.endc
+.end

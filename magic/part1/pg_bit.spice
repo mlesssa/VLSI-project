@@ -1,0 +1,81 @@
+* NGSPICE file created from pg_bit.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt pg_bit a b g t p np gnd vdd
+M1000 vdd g a_113_106# vdd pfet w=1.8u l=0.18u
++  ad=0.9315p pd=3.06u as=1.134p ps=3.06u
+M1001 a_38_28# b gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.4536p ps=1.98u
+M1002 gnd p np Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.5832p ps=3.06u
+M1003 a_38_28# b a_177_106# vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.134p ps=3.06u
+M1004 gnd a a_38_28# Gnd nfet w=0.72u l=0.18u
++  ad=0.7452p pd=2.7u as=0.4536p ps=1.98u
+M1005 a_113_106# a_38_28# p vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1006 p a_38_28# gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.4536p ps=1.98u
+M1007 a_153_8# b gnd Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=0.7452p ps=2.7u
+M1008 np p vdd vdd pfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.729p ps=3.42u
+M1009 gnd g p Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.4536p ps=1.98u
+M1010 a_177_106# a vdd vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=0.9315p ps=3.06u
+M1011 a_62_98# a a_153_8# Gnd nfet w=1.44u l=0.18u
++  ad=1.1664p pd=4.5u as=0.9072p ps=2.7u
+M1012 t a_38_28# gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.5832p pd=3.06u as=0.4536p ps=1.98u
+M1013 vdd b a_62_98# vdd pfet w=0.9u l=0.18u
++  ad=0.9315p pd=3.06u as=0.567p ps=2.16u
+M1014 t a_38_28# vdd vdd pfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.567p ps=2.16u
+M1015 a_62_98# a vdd vdd pfet w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.9315p ps=3.06u
+M1016 gnd a_62_98# g Gnd nfet w=0.72u l=0.18u
++  ad=0.4536p pd=1.98u as=0.5832p ps=3.06u
+M1017 vdd a_62_98# g vdd pfet w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+C0 a_62_98# p 0.007763f
+C1 a_38_28# p 0.954691f
+C2 a b 0.370129f
+C3 a_62_98# t 0.048069f
+C4 a_38_28# t 0.677248f
+C5 g gnd 0.042842f
+C6 a_177_106# vdd 0.027605f
+C7 a_113_106# vdd 0.027605f
+C8 a_62_98# vdd 0.041868f
+C9 a_38_28# vdd 0.099792f
+C10 a gnd 0.003344f
+C11 a_62_98# g 0.851026f
+C12 a_38_28# g 0.031895f
+C13 p t 0.013755f
+C14 b gnd 0.002982f
+C15 a_62_98# a 0.670405f
+C16 a_38_28# a 0.451451f
+C17 vdd p 0.083505f
+C18 np gnd 0.041351f
+C19 a_113_106# b 0.006959f
+C20 a_62_98# b 0.858734f
+C21 a_38_28# b 0.680548f
+C22 vdd t 0.018958f
+C23 g p 0.733454f
+C24 g t 0.454137f
+C25 a_153_8# gnd 0.041465f
+C26 a_62_98# gnd 0.042842f
+C27 a_38_28# gnd 0.044447f
+C28 vdd g 0.049405f
+C29 vdd a 0.074835f
+C30 p np 0.941514f
+C31 a_38_28# a_62_98# 0.497763f
+C32 vdd b 0.066555f
+C33 g a 0.001053f
+C34 p gnd 0.042956f
+C35 vdd np 0.022853f
+C36 t gnd 0.041351f
+C37 g b 0.007626f
+.ends
+

@@ -1,0 +1,30 @@
+[dumpfile] "tb_wave.vcd"
+[size] 1700 500
+[treeopen] tb_wave.
+[treeopen] tb_wave.u_cla4.
+[sst_expanded] 0
+[signals_width] 330
+-cla4 inputs (hex)
+@22
+tb_wave.a4[3:0]
+tb_wave.b4[3:0]
+@28
+tb_wave.cin4
+-internal P/G and carries
+@22
+tb_wave.u_cla4.g[3:0]
+tb_wave.u_cla4.t[3:0]
+@28
+tb_wave.u_cla4.c1
+tb_wave.u_cla4.c2
+tb_wave.u_cla4.c3
+tb_wave.u_cla4.c4
+-outputs vs expected (a+b+cin)
+@22
+tb_wave.s4[3:0]
+@28
+tb_wave.co4
+@22
+tb_wave.exp4[4:0]
+@28
+tb_wave.ok4

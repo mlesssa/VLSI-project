@@ -1,0 +1,46 @@
+[dumpfile] "pg_bit.vcd"
+[size] 1700 583
+[sst_expanded] 0
+[signals_width] 260
+-inputs
+@d0020
+pg_bit.a
+@20000
+-
+@d0020
+pg_bit.b
+@20000
+-
+-outputs: schematic / extracted layout
+@d0020
+pg_bit.g_sch
+@20000
+-
+@d0020
+pg_bit.g_lay
+@20000
+-
+@d0020
+pg_bit.t_sch
+@20000
+-
+@d0020
+pg_bit.t_lay
+@20000
+-
+@d0020
+pg_bit.p_sch
+@20000
+-
+@d0020
+pg_bit.p_lay
+@20000
+-
+@d0020
+pg_bit.np_sch
+@20000
+-
+@d0020
+pg_bit.np_lay
+@20000
+-

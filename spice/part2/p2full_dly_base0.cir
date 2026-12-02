@@ -1,0 +1,44 @@
+* Melissa_Pereira-2025112001 Part II full post-layout base mode 0
+.include TSMC_180nm.txt
+.include cells_p2.sub
+.include ../../magic/part2/base8_top_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Vfork vddfork gnd 1.8
+Vclk clk_in gnd pulse(0 1.8 0 3.000e-11 3.000e-11 1.1200e-09 2.3000e-09)
+X1 COUT S0 S1 S2 S3 S4 S5 S6 S7 ai0 ai1 ai2 ai3 ai4 ai5 ai6 ai7 bi0 bi1 bi2 bi3 bi4 bi5 bi6 bi7 c0 c4 c8 ci clk clk_in clkb sum0 sum1 sum2 sum3 sum4 sum5 sum6 sum7 vdd gnd vddfork base8_top
+Xld0 S0 ld0 inv_load
+Xld1 S1 ld1 inv_load
+Xld2 S2 ld2 inv_load
+Xld3 S3 ld3 inv_load
+Xld4 S4 ld4 inv_load
+Xld5 S5 ld5 inv_load
+Xld6 S6 ld6 inv_load
+Xld7 S7 ld7 inv_load
+Xldc COUT ldc inv_min
+Vai0 ai0 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai1 ai1 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai2 ai2 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai3 ai3 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai4 ai4 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai5 ai5 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai6 ai6 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vai7 ai7 gnd pwl(0 0 1.55395e-09 0.0 1.58395e-09 1.8)
+Vbi0 bi0 gnd pwl(0 0)
+Vbi1 bi1 gnd pwl(0 0)
+Vbi2 bi2 gnd pwl(0 0)
+Vbi3 bi3 gnd pwl(0 0)
+Vbi4 bi4 gnd pwl(0 0)
+Vbi5 bi5 gnd pwl(0 0)
+Vbi6 bi6 gnd pwl(0 0)
+Vbi7 bi7 gnd pwl(0 0)
+Vci ci gnd pwl(0 0 3.85395e-09 0.0 3.88395e-09 1.8 6.15395e-09 1.8 6.18395e-09 0.0 8.45395e-09 0.0 8.48395e-09 1.8 1.07540e-08 1.8 1.07840e-08 0.0 1.30540e-08 0.0 1.30840e-08 1.8 1.53540e-08 1.8 1.53840e-08 0.0 1.76540e-08 0.0 1.76840e-08 1.8 1.99540e-08 1.8 1.99840e-08 0.0 2.22540e-08 0.0 2.22840e-08 1.8 2.45540e-08 1.8 2.45840e-08 0.0 2.68540e-08 0.0 2.68840e-08 1.8 2.91540e-08 1.8 2.91840e-08 0.0 3.14540e-08 0.0 3.14840e-08 1.8 3.37540e-08 1.8 3.37840e-08 0.0 3.60540e-08 0.0 3.60840e-08 1.8)
+.control
+tran 2p 4.3700e-08
+meas tran s3 trig v(clkb) val=0.9 rise=11 targ v(sum3) val=0.9 fall=1 td=2.3000e-08
+meas tran s7 trig v(clkb) val=0.9 rise=11 targ v(sum7) val=0.9 fall=1 td=2.3000e-08
+meas tran c4 trig v(clkb) val=0.9 rise=11 targ v(c4) val=0.9 rise=1 td=2.3000e-08
+meas tran c8 trig v(clkb) val=0.9 rise=11 targ v(c8) val=0.9 rise=1 td=2.3000e-08
+
+.endc
+.end

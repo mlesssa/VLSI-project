@@ -1,0 +1,17 @@
+[dumpfile] "full_sch.vcd"
+[size] 1700 268
+[sst_expanded] 0
+[signals_width] 260
+[timestart] 8000000
+*-18.798443 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-clock fork outputs in the schematic circuit
+@d0020
+cla4_top.clk
+@20000
+-
+-
+@d0020
+cla4_top.clkb
+@20000
+-
+-

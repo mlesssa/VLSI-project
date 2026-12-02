@@ -1,0 +1,35 @@
+[dumpfile] "full_sch.vcd"
+[size] 1700 373
+[sst_expanded] 0
+[signals_width] 260
+@d0020
+cla4_top.clk
+@20000
+@d0020
+cla4_top.clkb
+@20000
+-carry in (source) and domino carry-out
+@d0020
+cla4_top.ci
+@20000
+@d0020
+cla4_top.c4
+@20000
+-outputs after the output flops
+@d0020
+cla4_top.S0
+@20000
+@d0020
+cla4_top.S1
+@20000
+@d0020
+cla4_top.S2
+@20000
+@d0020
+cla4_top.S3
+@20000
+@d0020
+cla4_top.COUT
+@20000
+@24
+cla4_top.COUT_S[4:0]

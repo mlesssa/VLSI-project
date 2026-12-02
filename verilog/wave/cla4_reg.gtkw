@@ -1,0 +1,25 @@
+[dumpfile] "tb_wave.vcd"
+[size] 1700 400
+[treeopen] tb_wave.
+[treeopen] tb_wave.u_reg.
+[sst_expanded] 0
+[signals_width] 330
+@28
+tb_wave.clk
+-inputs applied between edges
+@22
+tb_wave.ar[3:0]
+tb_wave.br[3:0]
+@28
+tb_wave.cinr
+-input registers (edge 1)
+@22
+tb_wave.u_reg.a_q[3:0]
+tb_wave.u_reg.b_q[3:0]
+@28
+tb_wave.u_reg.cin_q
+-output registers (edge 2)
+@22
+tb_wave.sr[3:0]
+@28
+tb_wave.cor

@@ -1,0 +1,66 @@
+\section{Optimisation}\label{sec:opt}
+The first version used first-pass sizes ($8/16$ static gates and flip-flops, $4\lambda$ domino pull-downs, a small clock fork). After layout it worked but was about 1.9 times slower than the schematic, with $T_{min}=1683$\,ps. The goal was the lowest post-layout $T_{min}$ while keeping the skew between \code{clk} and \code{clkb} small. I took four steps; after each, the 40-vector test was repeated and the layout stayed DRC clean with matching devices.
+
+Part of the speed comes from choices made before any tuning: the two-level carry (stack of three instead of five), OR instead of XOR in the carries, domino only on the critical path, the inverted clock for the domino, and the skewed domino output inverter. The four steps tune that structure.
+
+\subsection{O1: Transistor Sizing}
+The series rule of Section~\ref{sec:sizing} stays fixed; the search changes only eight base widths (static nMOS and pMOS, flip-flop nMOS and pMOS, domino pull-down, precharge, and the domino inverter nMOS and pMOS). Each round scales every size by $0.67$ and $1.5$ (later $0.8$ and $1.25$), simulates the whole circuit for each change and keeps the best. The score was the schematic $T_{min}$ at 50\,\% duty. In total 159 sizings (about 1100 simulations) were tried. I searched the whole circuit because the critical path crosses several blocks and changing one shifts load onto its neighbours. Table~\ref{tab:o1} shows what changed.
+
+\begin{table}[!t]
+\caption{O1: sizes before and after (width in $\lambda$)}
+\label{tab:o1}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.27\columnwidth}cc p{0.4\columnwidth}@{}}
+\toprule
+Size & Before & After & Reason\\
+\midrule
+Static pMOS & 16 & 10 & lighter load on flip-flop outputs\\
+Static nMOS & 8 & 8 & unchanged\\
+Flip-flop pMOS & 16 & 44 & faster clock-to-Q\\
+Flip-flop nMOS & 8 & 10 & nodes discharge slightly faster\\
+Domino pull-down & 4 & 6 & dynamic node discharges faster\\
+Precharge pMOS & 8 & 8 & not critical\\
+Domino inverter n/p & 8/16 & 8/36 & output only rises, so only pMOS matters\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The schematic $T_{min}$ fell from 897\,ps to 694\,ps over the rounds ($-23$\,\%); with the final, layout-balanced fork it is 714\,ps. After layout, with the original fork, $T_{min}$ went from 1683 to 1369\,ps ($-19$\,\%).
+
+\subsection{O2: Layout Placement}
+The generator used to place diffusion chains in the order it found them. I added a local search that swaps and flips chains to minimise the total length of horizontal metal-2 wire plus a penalty per routing track (six random starts of 3000 moves). The carry network slowed down most after the first layout ($+76$\,\% for $c_4$) because its internal nets ran on 24 long tracks. Now it needs 16 tracks and is $230\lambda$ high instead of $302\lambda$; the P/G bit goes from 7 to 5 tracks. The extracted capacitance fell from 1089 to 936\,fF and the post-layout $T_{min}$ from 1369 to 1181\,ps ($-14$\,\%). In the final design $c_4$ is 39\,\% slower than in the schematic, against 76\,\% before.
+
+\subsection{O3: Clock Fork}
+After O1 and O2 the original fork had a skew of 19\,ps (rising \code{clk}) and 14\,ps (falling) and a slow \code{clk} edge of 160\,ps, because it was sized for a much smaller load. I laid out 16 fork sizings with the whole circuit, extracted and simulated each, and accepted only skews of at most 10\,ps on both edges.
+
+Faster clock edges alone did not shorten the period. The big gains, down to 994\,ps (skew 106/100\,ps), all came with a large positive skew (\code{clk} later than \code{clkb}), which just gives the domino stage more time, like a duty-cycle change. The brief asks for small skew, so I rejected them and set the split openly with the duty cycle in O4. The chosen fork (m4\_3b) cut the skew from 19/14\,ps to 9.4/7.2\,ps and the edge from 160 to 71\,ps, at a cost of 4\,\% in $T_{min}$ at 50\,\% duty (1181 to 1233\,ps).
+
+\subsection{O4: Clock Duty Cycle}
+After O1 the flip-flops are slower (154\,ps clock-to-Q after layout) and the domino stage is faster ($c_4$ 275\,ps instead of 395\,ps), so the best duty moved from 35\,\% to 45\,\%. Table~\ref{tab:tmin} shows the sweep: 45\,\% gives $T_{min}=1036$\,ps (965\,MHz) against 1233\,ps at 50\,\%. The domino clock could be a separate input with this duty, but here it comes from the same fork, which keeps the skew under control.
+
+\subsection{Summary and Trade-Off}
+\begin{table}[!t]
+\caption{First-pass against optimised design}
+\label{tab:optsum}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Quantity (post-layout) & First pass & Optimised & Change\\
+\midrule
+$T_{min}$, 50\,\% duty & 1683\,ps & 1233\,ps & $-27$\,\%\\
+$T_{min}$, best duty & 1233\,ps (35\,\%) & 1036\,ps (45\,\%) & $-16$\,\%\\
+Verified $f_{max}$ & 811\,MHz & 965\,MHz & $+19$\,\%\\
+$\tp{pd}$ ($C_0$ $0\to1$) & 656\,ps & 423\,ps & $-36$\,\%\\
+Carry $c_4$ & 395\,ps & 275\,ps & $-30$\,\%\\
+Skew & 12/12\,ps & 9/7\,ps & \\
+Power at verified $f_{max}$ & 3.93\,mW & 8.26\,mW & $+110$\,\%\\
+\quad of which clock fork & 1.86\,mW & 5.04\,mW & $+171$\,\%\\
+PDP, $0\to1$ delay & 2.58\,pJ & 3.49\,pJ & $+35$\,\%\\
+Area & 0.0169\,mm$^2$ & 0.0190\,mm$^2$ & $+12$\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final circuit is 19\,\% faster at its verified operating point, its critical path is 36\,\% shorter and the skew is below 10\,ps. The price is power: the wide flip-flop pMOS and the larger fork more than double it. That follows the brief, which asks for the highest frequency. If power mattered more, the flip-flop pMOS width would go first: the last search rounds widened it from $24\lambda$ to $44\lambda$ for only 7\,\% of schematic $T_{min}$.

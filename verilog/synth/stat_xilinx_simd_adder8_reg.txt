@@ -1,0 +1,25 @@
+
+9. Printing statistics.
+
+=== simd_adder8_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       39 wires
+      114 wire bits
+       23 public wires
+       79 public wire bits
+        8 ports
+       29 port bits
+       85 cells
+       10   $scopeinfo
+        1   BUFG
+       28   FDRE
+       19   IBUF
+        1   LUT2
+        3   LUT3
+        5   LUT4
+        6   LUT5
+        2   LUT6
+       10   OBUF
+

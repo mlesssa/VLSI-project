@@ -1,0 +1,29 @@
+* Melissa_Pereira-2025112001 brief measurement (lay)
+.include TSMC_180nm.txt
+.include cells.sub
+.include cla4_top_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Vfork vddfork gnd 1.8
+Vclk clk_in gnd pulse(0 1.8 0 30p 30p 4.3800e-10 1.0400e-09)
+X1 COUT S0 S1 S2 S3 ai0 ai1 ai2 ai3 bi0 bi1 bi2 bi3 c0 c1 c2 c3 c4 ci clk clk_in clkb sum0 sum1 sum2 sum3 vdd gnd vddfork cla4_top
+Xld0 S0 ld0 inv_load
+Xld1 S1 ld1 inv_load
+Xld2 S2 ld2 inv_load
+Xld3 S3 ld3 inv_load
+Xldc COUT ldc inv_min
+Vai0 ai0 gnd pwl(0 0 8.89000e-10 0.0 9.19000e-10 1.8)
+Vai1 ai1 gnd pwl(0 0 8.89000e-10 0.0 9.19000e-10 1.8)
+Vai2 ai2 gnd pwl(0 0 8.89000e-10 0.0 9.19000e-10 1.8)
+Vai3 ai3 gnd pwl(0 0 8.89000e-10 0.0 9.19000e-10 1.8)
+Vbi0 bi0 gnd pwl(0 0)
+Vbi1 bi1 gnd pwl(0 0)
+Vbi2 bi2 gnd pwl(0 0)
+Vbi3 bi3 gnd pwl(0 0)
+Vci ci gnd pwl(0 0 1.92900e-09 0.0 1.95900e-09 1.8 2.96900e-09 1.8 2.99900e-09 0.0 4.00900e-09 0.0 4.03900e-09 1.8 5.04900e-09 1.8 5.07900e-09 0.0 6.08900e-09 0.0 6.11900e-09 1.8 7.12900e-09 1.8 7.15900e-09 0.0 8.16900e-09 0.0 8.19900e-09 1.8 9.20900e-09 1.8 9.23900e-09 0.0 1.02490e-08 0.0 1.02790e-08 1.8 1.12890e-08 1.8 1.13190e-08 0.0 1.23290e-08 0.0 1.23590e-08 1.8 1.33690e-08 1.8 1.33990e-08 0.0 1.44090e-08 0.0 1.44390e-08 1.8 1.54490e-08 1.8 1.54790e-08 0.0 1.64890e-08 0.0 1.65190e-08 1.8 1.75290e-08 1.8 1.75590e-08 0.0 1.85690e-08 0.0 1.85990e-08 1.8 1.96090e-08 1.8 1.96390e-08 0.0 2.06490e-08 0.0 2.06790e-08 1.8 2.16890e-08 1.8 2.17190e-08 0.0 2.27290e-08 0.0 2.27590e-08 1.8 2.37690e-08 1.8 2.37990e-08 0.0 2.48090e-08 0.0 2.48390e-08 1.8 2.58490e-08 1.8 2.58790e-08 0.0 2.68890e-08 0.0 2.69190e-08 1.8 2.79290e-08 1.8 2.79590e-08 0.0 2.89690e-08 0.0 2.89990e-08 1.8 3.00090e-08 1.8 3.00390e-08 0.0 3.10490e-08 0.0 3.10790e-08 1.8 3.20890e-08 1.8 3.21190e-08 0.0 3.31290e-08 0.0 3.31590e-08 1.8)
+.control
+tran 2p 3.6400e-08
+meas tran icore avg i(Vdd) from=4.5290e-09 to=1.4929e-08
+meas tran ifork avg i(Vfork) from=4.5290e-09 to=1.4929e-08
+.endc
+.end

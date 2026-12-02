@@ -1,0 +1,19 @@
+
+9. Printing statistics.
+
+=== cla4 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       12 wires
+       29 wire bits
+        5 public wires
+       14 public wire bits
+        5 ports
+       14 port bits
+       20 cells
+        9   IBUF
+        2   LUT3
+        4   LUT5
+        5   OBUF
+

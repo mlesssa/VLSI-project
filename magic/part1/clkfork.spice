@@ -1,0 +1,227 @@
+* NGSPICE file created from clkfork.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt clkfork clk_in clk clkb gnd vddf
+M1000 vddf a_22_35# clkb vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1001 vddf a_22_35# clkb vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1002 vddf clk_in a_118_35# vddf pfet w=0.72u l=0.18u
++  ad=0.8505p pd=2.97u as=0.5832p ps=3.06u
+M1003 vddf a_185_8# a_217_8# vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1004 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1005 a_217_8# a_185_8# gnd Gnd nfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.1907p ps=3.15u
+M1006 a_185_8# a_158_8# vddf vddf pfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.0854p ps=3.15u
+M1007 a_22_35# a_118_35# gnd Gnd nfet w=1.26u l=0.18u
++  ad=0.7938p pd=2.52u as=1.1178p ps=3.33u
+M1008 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.7496p pd=5.940001u as=1.3608p ps=3.42u
+M1009 clkb a_22_35# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.6767p ps=5.76u
+M1010 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1011 vddf a_22_35# clkb vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1012 vddf a_185_8# a_217_8# vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.6767p ps=5.76u
+M1013 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1014 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1015 gnd a_185_8# a_217_8# Gnd nfet w=1.89u l=0.18u
++  ad=1.2636p pd=3.33u as=1.1907p ps=3.15u
+M1016 clkb a_22_35# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.6767p ps=5.76u
+M1017 vddf a_22_35# clkb vddf pfet w=2.07u l=0.18u
++  ad=1.6767p pd=5.76u as=1.3041p ps=3.33u
+M1018 vddf a_185_8# a_217_8# vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1019 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1020 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1021 gnd a_118_35# a_22_35# Gnd nfet w=1.26u l=0.18u
++  ad=1.0206p pd=4.14u as=0.7938p ps=2.52u
+M1022 gnd a_22_35# clkb Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1023 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1024 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1025 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1026 clkb a_22_35# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1027 clkb a_22_35# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1028 a_217_8# a_185_8# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1029 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1030 clkb a_22_35# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1031 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1032 a_22_35# a_118_35# vddf vddf pfet w=1.71u l=0.18u
++  ad=1.3851p pd=5.04u as=1.0773p ps=2.97u
+M1033 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3365p ps=3.42u
+M1034 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1035 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1036 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1037 a_217_8# a_185_8# gnd Gnd nfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.0854p ps=3.15u
+M1038 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1039 gnd clk_in a_158_8# Gnd nfet w=0.72u l=0.18u
++  ad=0.7452p pd=2.7u as=0.5832p ps=3.06u
+M1040 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1041 gnd a_22_35# clkb Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1042 vddf a_22_35# clkb vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1043 vddf a_118_35# a_22_35# vddf pfet w=1.71u l=0.18u
++  ad=1.0773p pd=2.97u as=1.0773p ps=2.97u
+M1044 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1045 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1046 vddf a_22_35# clkb vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1047 a_185_8# a_158_8# vddf vddf pfet w=1.89u l=0.18u
++  ad=1.5309p pd=5.4u as=1.1907p ps=3.15u
+M1048 vddf a_185_8# a_217_8# vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1049 vddf a_185_8# a_217_8# vddf pfet w=2.07u l=0.18u
++  ad=1.3365p pd=3.42u as=1.3041p ps=3.33u
+M1050 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1051 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1052 gnd a_185_8# a_217_8# Gnd nfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.1907p ps=3.15u
+M1053 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1054 a_185_8# a_158_8# gnd Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=0.7452p ps=2.7u
+M1055 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1056 clkb a_22_35# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1057 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1058 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1059 a_217_8# a_185_8# gnd Gnd nfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.1907p ps=3.15u
+M1060 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1061 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1062 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1063 gnd a_158_8# a_185_8# Gnd nfet w=1.44u l=0.18u
++  ad=1.0854p pd=3.15u as=0.9072p ps=2.7u
+M1064 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=0.9153p pd=3.33u as=1.3041p ps=3.33u
+M1065 clkb a_22_35# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1066 clkb a_22_35# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1067 vddf a_158_8# a_185_8# vddf pfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.1907p ps=3.15u
+M1068 vddf a_185_8# a_217_8# vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1069 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1070 vddf a_217_8# clk vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1071 a_22_35# a_118_35# vddf vddf pfet w=1.71u l=0.18u
++  ad=1.0773p pd=2.97u as=0.8505p ps=2.97u
+M1072 a_217_8# a_185_8# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1073 a_217_8# a_185_8# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1074 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1075 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1076 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1077 clk a_217_8# gnd Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.2636p ps=3.33u
+M1078 gnd a_185_8# a_217_8# Gnd nfet w=1.89u l=0.18u
++  ad=1.1907p pd=3.15u as=1.1907p ps=3.15u
+M1079 gnd a_22_35# clkb Gnd nfet w=2.07u l=0.18u
++  ad=1.1178p pd=3.33u as=1.3041p ps=3.33u
+M1080 a_118_35# clk_in gnd Gnd nfet w=0.36u l=0.18u
++  ad=0.2916p pd=2.34u as=0.9153p ps=3.33u
+M1081 vddf clk_in a_158_8# vddf pfet w=1.44u l=0.18u
++  ad=1.0854p pd=3.15u as=1.1664p ps=4.5u
+M1082 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1083 clkb a_22_35# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1084 a_217_8# a_185_8# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1085 a_217_8# a_185_8# vddf vddf pfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+M1086 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1087 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1088 clk a_217_8# vddf vddf pfet w=2.16u l=0.18u
++  ad=1.3608p pd=3.42u as=1.3608p ps=3.42u
+M1089 gnd a_217_8# clk Gnd nfet w=2.07u l=0.18u
++  ad=1.3041p pd=3.33u as=1.3041p ps=3.33u
+C0 a_118_35# a_22_35# 1.45325f
+C1 a_217_8# a_118_35# 0.033432f
+C2 vddf a_22_35# 0.394936f
+C3 a_185_8# a_22_35# 0.730147f
+C4 gnd clk_in 0.006241f
+C5 vddf a_217_8# 1.10712f
+C6 vddf a_118_35# 0.103228f
+C7 a_217_8# a_185_8# 4.65149f
+C8 a_185_8# a_118_35# 0.339977f
+C9 gnd clk 0.290253f
+C10 clk clk_in 0.015089f
+C11 vddf a_185_8# 0.411122f
+C12 gnd clkb 0.124394f
+C13 clk_in clkb 0.296129f
+C14 gnd a_158_8# 0.044937f
+C15 clk_in a_158_8# 0.739841f
+C16 clk a_158_8# 0.006377f
+C17 gnd a_22_35# 0.050411f
+C18 clkb a_158_8# 0.933817f
+C19 clk_in a_22_35# 0.023132f
+C20 gnd a_217_8# 0.145268f
+C21 gnd a_118_35# 0.045419f
+C22 clk_in a_217_8# 1.12332f
+C23 clk a_22_35# 0.006585f
+C24 clk_in a_118_35# 1.80873f
+C25 clkb a_22_35# 3.86151f
+C26 gnd a_185_8# 0.050652f
+C27 clk a_217_8# 21.958801f
+C28 clk_in vddf 0.064438f
+C29 clk_in a_185_8# 0.070785f
+C30 clk a_118_35# 0.015255f
+C31 clkb a_217_8# 0.168458f
+C32 clkb a_118_35# 0.747939f
+C33 clk vddf 0.759428f
+C34 clk a_185_8# 0.006377f
+C35 a_158_8# a_118_35# 0.798879f
+C36 clkb vddf 0.280511f
+C37 clkb a_185_8# 2.72386f
+C38 vddf a_158_8# 0.104195f
+C39 a_185_8# a_158_8# 2.62267f
+.ends
+

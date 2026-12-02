@@ -1,0 +1,43 @@
+[dumpfile] "carry_delay.vcd"
+[size] 1700 520
+[sst_expanded] 0
+[signals_width] 260
+[timestart] 800000
+*-18.061478 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@d0020
+carry_dom.clkb
+@20000
+-
+-domino carries: schematic / extracted layout
+@d0020
+carry_dom.c1_sch
+@20000
+-
+@d0020
+carry_dom.c1_lay
+@20000
+-
+@d0020
+carry_dom.c2_sch
+@20000
+-
+@d0020
+carry_dom.c2_lay
+@20000
+-
+@d0020
+carry_dom.c3_sch
+@20000
+-
+@d0020
+carry_dom.c3_lay
+@20000
+-
+@d0020
+carry_dom.c4_sch
+@20000
+-
+@d0020
+carry_dom.c4_lay
+@20000
+-

@@ -1,0 +1,19 @@
+* Melissa_Pereira-2025112001 sum_bit (post-layout)
+.include TSMC_180nm.txt
+.include cells_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Xs p np c s sum_bit
+Xl s l inv_min
+Xi p np inv_x1
+Vp p gnd 1.8
+Vc c gnd pulse(0 1.8 1n 30p 30p 1n 2n)
+
+.control
+tran 2p 4n
+meas tran tc_hl trig v(c) val=0.9 rise=1 targ v(s) val=0.9 fall=1
+meas tran tc_lh trig v(c) val=0.9 fall=1 targ v(s) val=0.9 rise=1
+set wr_singlescale
+wrdata sum_bit_lay.txt v(c) v(s)
+.endc
+.end

@@ -1,0 +1,29 @@
+* post-layout
+.include TSMC_180nm.txt
+.include cells.sub
+.include cla4_top_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Vfork vddfork gnd 1.8
+Vclk clk_in gnd pulse(0 1.8 0 30p 30p 1.4700e-09 3.0000e-09)
+X1 COUT S0 S1 S2 S3 ai0 ai1 ai2 ai3 bi0 bi1 bi2 bi3 c0 c1 c2 c3 c4 ci clk clk_in clkb sum0 sum1 sum2 sum3 vdd gnd vddfork cla4_top
+Xld0 S0 ld0 inv_load
+Xld1 S1 ld1 inv_load
+Xld2 S2 ld2 inv_load
+Xld3 S3 ld3 inv_load
+Xldc COUT ldc inv_min
+Vai0 ai0 gnd pwl(0 0 1.36750e-08 0.0 1.37050e-08 1.8 2.56750e-08 1.8 2.57050e-08 0.0 2.86750e-08 0.0 2.87050e-08 1.8)
+Vai1 ai1 gnd pwl(0 0 1.36750e-08 0.0 1.37050e-08 1.8 2.26750e-08 1.8 2.27050e-08 0.0 2.86750e-08 0.0 2.87050e-08 1.8)
+Vai2 ai2 gnd pwl(0 0 1.36750e-08 0.0 1.37050e-08 1.8 2.56750e-08 1.8 2.57050e-08 0.0 2.86750e-08 0.0 2.87050e-08 1.8)
+Vai3 ai3 gnd pwl(0 0 1.36750e-08 0.0 1.37050e-08 1.8 2.26750e-08 1.8 2.27050e-08 0.0)
+Vbi0 bi0 gnd pwl(0 0 1.67500e-09 0.0 1.70500e-09 1.8 1.36750e-08 1.8 1.37050e-08 0.0 1.96750e-08 0.0 1.97050e-08 1.8 2.26750e-08 1.8 2.27050e-08 0.0 2.86750e-08 0.0 2.87050e-08 1.8)
+Vbi1 bi1 gnd pwl(0 0 1.67500e-09 0.0 1.70500e-09 1.8 1.36750e-08 1.8 1.37050e-08 0.0 1.96750e-08 0.0 1.97050e-08 1.8 2.56750e-08 1.8 2.57050e-08 0.0)
+Vbi2 bi2 gnd pwl(0 0 1.67500e-09 0.0 1.70500e-09 1.8 1.36750e-08 1.8 1.37050e-08 0.0 1.96750e-08 0.0 1.97050e-08 1.8 2.26750e-08 1.8 2.27050e-08 0.0)
+Vbi3 bi3 gnd pwl(0 0 1.67500e-09 0.0 1.70500e-09 1.8 1.36750e-08 1.8 1.37050e-08 0.0 1.96750e-08 0.0 1.97050e-08 1.8 2.56750e-08 1.8 2.57050e-08 0.0 2.86750e-08 0.0 2.87050e-08 1.8)
+Vci ci gnd pwl(0 0 4.67500e-09 0.0 4.70500e-09 1.8 7.67500e-09 1.8 7.70500e-09 0.0 1.06750e-08 0.0 1.07050e-08 1.8 1.36750e-08 1.8 1.37050e-08 0.0 1.66750e-08 0.0 1.67050e-08 1.8 2.56750e-08 1.8 2.57050e-08 0.0 2.86750e-08 0.0 2.87050e-08 1.8)
+.control
+tran 2p 3.9000e-08
+set wr_singlescale
+wrdata full_lay.txt v(clk) v(clkb) v(ci) v(c4) v(S0) v(S1) v(S2) v(S3) v(COUT)
+.endc
+.end

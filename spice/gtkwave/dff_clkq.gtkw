@@ -1,0 +1,25 @@
+[dumpfile] "dff_clkq.vcd"
+[size] 1700 394
+[sst_expanded] 0
+[signals_width] 260
+-TSPC D-FF, inverter load
+@d0020
+tspc_dff.clk
+@20000
+-
+-
+@d0020
+tspc_dff.d
+@20000
+-
+-
+@d0020
+tspc_dff.q_sch
+@20000
+-
+-
+@d0020
+tspc_dff.q_lay
+@20000
+-
+-

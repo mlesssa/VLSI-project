@@ -1,0 +1,24 @@
+
+9. Printing statistics.
+
+=== cla8_baseline ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+       72 wire bits
+       10 public wires
+       43 public wire bits
+        5 ports
+       26 port bits
+       44 cells
+        2   $scopeinfo
+       17   IBUF
+        1   LUT2
+        3   LUT3
+        2   LUT4
+        7   LUT5
+        2   LUT6
+        1   MUXF7
+        9   OBUF
+

@@ -1,0 +1,150 @@
+\section{Introduction}
+This project is a 4-bit carry look-ahead (CLA) adder built for the highest clock frequency I could reach in 180\,nm, and an 8-bit adder made of two copies that can also run as two separate 4-bit adders. The adder sits between D flip-flops: the inputs are sampled on one rising clock edge and the sum is captured on the next. Every sum bit drives a $20\lambda/10\lambda$ inverter. All devices have $L=2\lambda=0.18\,\mu$m ($\lambda=0.09\,\mu$m) at $V_{DD}=1.8$\,V, with the course NGSPICE models and the \code{SCN6M\_DEEP.09.tech27} file for MAGIC. An inverter written $a/b$ has an nMOS of width $a$ and a pMOS of width $b$, in $\lambda$.
+
+Part I is the 4-bit adder: blocks, sizing, simulation, layout and the schematic against post-layout comparison. Part II is the SIMD adder and its comparison with a plain 8-bit CLA. Part III is the Verilog, its synthesis and the FPGA implementation. I used NGSPICE, MAGIC, Icarus Verilog, GTKWave and Vivado. All numbers are for the final design; Section~\ref{sec:opt} shows how I got there.
+
+\section{Structure of the Adder}
+A CLA computes every carry directly from the generate and propagate signals instead of waiting for a ripple. For bit $i$,
+\begin{align}
+g_i &= a_i b_i, \qquad p_i = a_i \oplus b_i,\\
+c_{i+1} &= g_i + p_i c_i,\qquad s_i = p_i \oplus c_i,
+\end{align}
+and $C_{out}=c_4$. Written out flat,
+\begin{equation}
+c_4 = g_3 + p_3 g_2 + p_3 p_2 g_1 + p_3 p_2 p_1 g_0 + p_3 p_2 p_1 p_0 c_0 ,
+\label{eq:flat}
+\end{equation}
+which as a domino gate needs five transistors in series and is slow. I split the look-ahead in two levels with group terms $(G,T)$ instead, and use $t_i=a_i+b_i$ in place of $p_i$ inside the carries. The carry is the same, since the two differ only when $a_i=b_i=1$ and then $g_i=1$ already forces it. An OR is simpler than an XOR, and it keeps the XOR (which cannot be built in domino logic) out of the carry path. The first level is
+\begin{align}
+G_{10} &= g_1 + t_1 g_0, & T_{10} &= t_1 t_0,\nonumber\\
+G_{32} &= g_3 + t_3 g_2, & T_{32} &= t_3 t_2,\\
+c_1 &= g_0 + t_0 c_0,\nonumber
+\end{align}
+and the second level is
+\begin{align}
+c_2 &= G_{10} + T_{10} c_0,\nonumber\\
+c_3 &= g_2 + t_2 G_{10} + t_2 T_{10} c_0,\\
+c_4 &= G_{32} + T_{32} G_{10} + T_{32} T_{10} c_0 .\nonumber
+\end{align}
+No gate has more than three inputs in series. The $(G,T)$ pair follows the prefix operator of Brent--Kung and Kogge--Stone \cite{bk}, so this is a small 4-bit prefix tree.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{block_diagram.png}
+\caption{Block diagram of the registered 4-bit CLA.}
+\label{fig:block}
+\end{figure}
+
+The circuit (Fig.~\ref{fig:block}) has nine input flip-flops ($A[3:0]$, $B[3:0]$, $C_{in}$), the P/G, carry and sum blocks, and five output flip-flops ($S[3:0]$, $C_{out}$). The result appears two rising edges after the inputs.
+
+\section{Design of the Blocks}
+\subsection{Logic Style}
+The brief asks for maximum clock frequency, and the class notes advise against static CMOS for the carry network. Table~\ref{tab:style} lists what I used.
+
+\begin{table}[!t]
+\caption{Logic style of each block}
+\label{tab:style}
+\centering\small
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.3\columnwidth}p{0.42\columnwidth}@{}}
+\toprule
+Block & Style & Reason\\
+\midrule
+Flip-flops & TSPC, positive edge & one clock, few transistors, fast\\
+P/G & static CMOS & settles in the clock-high phase\\
+Carry & footed n-domino, two levels, on \code{clkb} & critical path, only nMOS switch\\
+Sum & static CMOS XOR & needs both polarities of $p$ and $c$\\
+Clocking & inverter fork & \code{clk} and \code{clkb}, small skew\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In early untuned runs the static carry network gave a minimum period of about 890\,ps and the domino version 675--800\,ps. A flat domino gate for $c_4$ was slower than static (340\,ps against 205\,ps), which is why I use the two-level form.
+
+The flip-flop outputs change right after the rising clock edge, and a domino gate must not evaluate while its inputs are still moving. So the domino gates run on the inverted clock \code{clkb}: they precharge while \code{clk} is high and evaluate while it is low. The clock-to-Q delay and the P/G stage have to fit in the high phase, and the carry, the sum and the output setup in the low phase, which is why the duty cycle matters (Section~\ref{sec:opt}). The course allows two clock phases; I make both from one input with the clock fork of Section~\ref{sec:fork}.
+
+\input{s_sizing}
+
+\subsection{D Flip-Flop}
+The flip-flop is an 11-transistor TSPC positive-edge design (Fig.~\ref{fig:tspc}). With \code{clk} low, stage 1 passes $D$ to node $X$ and stage 2 precharges $Y$; when \code{clk} rises, stage 1 freezes $X$, stage 2 evaluates and stage 3 drives the output. The pMOS devices are $44\lambda$, the stage-1 nMOS $10\lambda$, the series nMOS pairs $20\lambda$ and the output inverter $10/44$ (the first-pass sizes were $8/16$).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{sch_tspc.png}
+\caption{TSPC D flip-flop with output inverter.}
+\label{fig:tspc}
+\end{figure}
+
+I measured clock-to-Q at the 0.9\,V points with a minimum inverter ($4/8$) as load and a 2\,ns period. Setup and hold times were found by bisection on the data-to-clock delay, to about 1\,ps (Fig.~\ref{fig:dff}, Table~\ref{tab:dff}). Q rising is faster (70\,ps against 132\,ps) because $Y$ is already precharged. For one data polarity setup and hold come out slightly negative, which is normal for TSPC since the internal clocked devices switch a little after the external clock crosses 0.9\,V. The worst cases, 40\,ps setup and 9\,ps hold, go into the $f_{max}$ formula later.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.6\textwidth]{gtks_dff_clkq.png}\\[2pt]
+\includegraphics[width=0.6\textwidth]{gtks_dff_setup.png}\\[2pt]
+\includegraphics[width=0.6\textwidth]{gtks_dff_hold.png}
+\caption{Flip-flop simulations in GTKWave (\code{q\_sch} schematic, \code{q\_lay} extracted layout): clock-to-Q (top), setup test near the limit (middle), hold test with old data 1 (bottom).}
+\label{fig:dff}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{D flip-flop timing}
+\label{tab:dff}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+Parameter (ps) & Schematic & Post-layout\\
+\midrule
+$\tp{clk\to Q}$, Q rising & 70 & 85\\
+$\tp{clk\to Q}$, Q falling & 132 & 154\\
+Setup, D rising & $-8$ & $-4$\\
+Setup, D falling (worst) & 40 & 47\\
+Hold, old data 1 & $-40$ & $-47$\\
+Hold, old data 0 (worst) & 9 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{P/G Block}
+One P/G block serves one bit. It makes $g$ (NAND plus inverter), $t=a+b$ (NOR plus inverter), and $p=a\oplus b$ with its complement for the sum, 18 transistors in all. The NAND has $16\lambda$ series nMOS and $10\lambda$ pMOS, the NOR $8\lambda$ nMOS and $20\lambda$ series pMOS, and the inverters are $8/10$. The pMOS devices are kept narrow on purpose: the P/G outputs only have to settle before the domino stage evaluates, and narrow devices load the flip-flops less. All eight input combinations are correct in the schematic and the extracted layout (Fig.~\ref{fig:blocksim}, top). The small glitch on $p$ at 5\,ns appears when both inputs change at once ($ab=00\to11$).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{sch_pg.png}
+\caption{P/G bit schematic.}
+\label{fig:pgsch}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.62\textwidth]{gtks_pg_bit.png}\\[3pt]
+\includegraphics[width=0.62\textwidth]{gtks_carry_delay.png}\\[3pt]
+\includegraphics[width=0.62\textwidth]{gtks_sum_bit.png}
+\caption{Block simulations in GTKWave (\code{\_sch} schematic, \code{\_lay} extracted layout). Top: P/G bit, all input combinations (SPICE outputs drawn as digital levels, thresholded at $V_{DD}/2=0.9$\,V). Middle: domino carry network, worst case. Bottom: sum bit with $p=1$, so $s=\overline{c}$.}
+\label{fig:blocksim}
+\end{figure*}
+
+\subsection{Carry Look-Ahead Block}
+The carry block is eight footed n-domino gates: $G_{10}$, $T_{10}$, $G_{32}$, $T_{32}$ and $c_1$ in the first level, and $c_2$, $c_3$, $c_4$ in the second (Fig.~\ref{fig:dom}). Each has an $8\lambda$ precharge pMOS and an $18\lambda$ foot on \code{clkb}; the pull-down devices are $6\lambda$, or $12\lambda$ and $18\lambda$ when two or three are in series. The output inverter is skewed ($8/36$), since during evaluation the output only rises and only the pMOS is on the critical path. The block has 60 transistors.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\columnwidth]{sch_domino.png}
+\caption{One footed n-domino gate (the $c_1$ gate).}
+\label{fig:dom}
+\end{figure}
+
+For the slowest case (all $g=0$, all $t=1$, $c_0=1$) the carries evaluate after \code{clkb} rises (Fig.~\ref{fig:blocksim}, middle). In the schematic $c_1$ to $c_4$ settle after 91, 177, 202 and 199\,ps; after layout, 123, 248, 268 and 275\,ps. All 512 combinations of $(A,B,c_0)$ also give the right carries in both netlists.
+
+\subsection{Sum Block}\label{sec:sumblock}
+Each sum bit is a static XOR, $s=p\oplus c$, with a local inverter for $\overline{c}$: nMOS $16\lambda$ and pMOS $20\lambda$ (two in series), inverter $8/10$, 10 transistors per bit (Fig.~\ref{fig:sumsch}). The delay from $c$ to $s$ is 53\,ps falling and 110\,ps rising in the schematic, and 58 and 122\,ps after layout. The rising edge is slower because the pMOS devices are narrow; the sizing search found that this still speeds up the whole circuit.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.75\columnwidth]{sch_sum.png}
+\caption{Sum bit schematic.}
+\label{fig:sumsch}
+\end{figure}
+
+\subsection{Clock Fork}\label{sec:fork}
+\code{clk} and \code{clkb} come from one input through tapered inverter chains: four inverters for \code{clk} ($8/16$, $32/64$, $128/256$, $320/640$) and three for \code{clkb} ($4/8$, $28/56$, $140/280$). I sized them on the extracted layout so that both paths have the same delay with the real wire load. After layout the skew is 9.4\,ps (rising \code{clk}) and 7.2\,ps (falling), and the edges are 71\,ps (\code{clk}) and 56\,ps (\code{clkb}). In the schematic, without wire capacitance, \code{clkb} is about 35\,ps early. The fork has its own supply so its power can be measured separately.
+
+In total the circuit has 340 transistors: 154 in the 14 flip-flops, 72 in the P/G bits, 60 in the carry network, 40 in the sum bits and 14 in the fork.

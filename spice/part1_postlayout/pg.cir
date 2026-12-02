@@ -1,0 +1,19 @@
+* Melissa_Pereira-2025112001 pg (post-layout)
+.include TSMC_180nm.txt
+.include cells_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Xpg a b g t p np pg_bit
+Xl1 g l1 inv_min
+Xl2 t l2 inv_min
+Xl3 p l3 inv_min
+Xl4 np l4 inv_min
+Va a gnd pwl(0 0 2.00000e-09 0.0 2.03000e-09 1.8 4.00000e-09 1.8 4.03000e-09 0.0 5.00000e-09 0.0 5.03000e-09 1.8 6.00000e-09 1.8 6.03000e-09 0.0 7.00000e-09 0.0 7.03000e-09 1.8)
+Vb b gnd pwl(0 0 1.00000e-09 0.0 1.03000e-09 1.8 2.00000e-09 1.8 2.03000e-09 0.0 3.00000e-09 0.0 3.03000e-09 1.8 4.00000e-09 1.8 4.03000e-09 0.0 5.00000e-09 0.0 5.03000e-09 1.8 7.00000e-09 1.8 7.03000e-09 0.0)
+
+.control
+tran 2p 8n
+set wr_singlescale
+wrdata pg_lay.txt v(a) v(b) v(g) v(t) v(p) v(np)
+.endc
+.end

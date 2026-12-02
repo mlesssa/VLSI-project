@@ -1,0 +1,17 @@
+* Melissa_Pereira-2025112001 dff_su (post-layout)
+.include TSMC_180nm.txt
+.include cells_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Xff d clk q tspc_dff
+Xl q ql inv_min
+Vclk clk gnd pulse(0 1.8 1n 30p 30p 1n 2n)
+Vd d gnd pwl(0 1.8 2.9529e-09 1.8 2.9829e-09 0)
+
+.control
+tran 2p 4.5n
+meas tran qv find v(q) at=4.2n
+set wr_singlescale
+wrdata dff_su_lay.txt v(clk) v(d) v(q)
+.endc
+.end

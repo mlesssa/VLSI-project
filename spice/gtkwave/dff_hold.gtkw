@@ -1,0 +1,33 @@
+[dumpfile] "dff_hold.vcd"
+[size] 1700 478
+[sst_expanded] 0
+[signals_width] 260
+[timestart] 2700000
+*-17.213481 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@d0020
+tspc_dff.clk
+@20000
+-
+-
+-D (old 1) falls 0 ps after the edge
+@d0020
+tspc_dff.d_ok
+@20000
+-
+-
+@d0020
+tspc_dff.q_ok
+@20000
+-
+-
+-D (old 1) falls 80 ps before the edge
+@d0020
+tspc_dff.d_early
+@20000
+-
+-
+@d0020
+tspc_dff.q_early
+@20000
+-
+-

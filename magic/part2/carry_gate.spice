@@ -1,0 +1,39 @@
+* NGSPICE file created from carry_gate.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt carry_gate c mode cg gnd vdd
+M1000 gnd mode a_14_8# Gnd nfet w=0.72u l=0.18u
++  ad=0.7452p pd=2.7u as=0.5832p ps=3.06u
+M1001 a_41_8# a_14_8# gnd Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=0.7452p ps=2.7u
+M1002 cg a_49_75# vdd vdd pfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.567p ps=2.16u
+M1003 vdd a_14_8# a_49_75# vdd pfet w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.567p ps=2.16u
+M1004 a_49_75# c a_41_8# Gnd nfet w=1.44u l=0.18u
++  ad=1.1664p pd=4.5u as=0.9072p ps=2.7u
+M1005 cg a_49_75# gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.5832p pd=3.06u as=0.5832p ps=3.06u
+M1006 a_49_75# c vdd vdd pfet w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.567p ps=2.16u
+M1007 vdd mode a_14_8# vdd pfet w=0.9u l=0.18u
++  ad=0.567p pd=2.16u as=0.729p ps=3.42u
+C0 a_41_8# gnd 0.041465f
+C1 a_49_75# gnd 0.042842f
+C2 a_14_8# gnd 0.042842f
+C3 c gnd 8.87e-19
+C4 mode gnd 0.002457f
+C5 cg gnd 0.041351f
+C6 a_49_75# vdd 0.08422f
+C7 a_14_8# vdd 0.084219f
+C8 a_14_8# a_49_75# 0.289849f
+C9 vdd c 0.035222f
+C10 vdd mode 0.035059f
+C11 a_49_75# c 0.487515f
+C12 a_14_8# c 0.269163f
+C13 a_14_8# mode 0.607892f
+C14 vdd cg 0.057222f
+C15 a_49_75# cg 0.487275f
+.ends
+

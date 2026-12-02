@@ -1,0 +1,34 @@
+[dumpfile] "tb_wave.vcd"
+[size] 1700 540
+[treeopen] tb_wave.
+[treeopen] tb_wave.u_simd.
+[sst_expanded] 0
+[signals_width] 330
+-inputs (hex)
+@28
+tb_wave.simd_mode
+@22
+tb_wave.a8[7:0]
+tb_wave.b8[7:0]
+@28
+tb_wave.cin8
+-carry-gating cell: c_gated = c_mid & ~simd_mode
+@28
+tb_wave.u_simd.c_mid
+tb_wave.u_simd.c_gated
+-simd_adder8 outputs vs expected
+@22
+tb_wave.s8[7:0]
+@28
+tb_wave.cout_lo
+tb_wave.co8
+@22
+tb_wave.exp8[8:0]
+@28
+tb_wave.ok8
+-baseline cla8 (no gating)
+@22
+tb_wave.sb[7:0]
+@28
+tb_wave.cob
+tb_wave.ok_base

@@ -1,0 +1,21 @@
+
+11. Printing statistics.
+
+=== cla8_baseline ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       54 wires
+       93 wire bits
+       14 public wires
+       53 public wire bits
+        5 ports
+       26 port bits
+       51 cells
+       10   $_AND_
+        1   $_MUX_
+       22   $_NAND_
+        9   $_OR_
+        7   $_XNOR_
+        2   $scopeinfo
+

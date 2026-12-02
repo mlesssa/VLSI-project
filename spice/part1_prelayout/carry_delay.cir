@@ -1,0 +1,32 @@
+* Melissa_Pereira-2025112001 carry_delay (schematic)
+.include TSMC_180nm.txt
+.include cells.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Xc g0 g1 g2 g3 t0 t1 t2 t3 c0 clkb c1 c2 c3 c4 carry_dom
+Xl1 c1 l1 inv_min
+Xl2 c2 l2 inv_min
+Xl3 c3 l3 inv_min
+Xl4 c4 l4 inv_min
+Vg0 g0 gnd 0
+Vg1 g1 gnd 0
+Vg2 g2 gnd 0
+Vg3 g3 gnd 0
+Vt0 t0 gnd 1.8
+Vt1 t1 gnd 1.8
+Vt2 t2 gnd 1.8
+Vt3 t3 gnd 1.8
+Vc0 c0 gnd 1.8
+Vclkb clkb gnd pulse(0 1.8 1n 30p 30p 1n 2n)
+
+.control
+tran 2p 3n
+meas tran d1 trig v(clkb) val=0.9 rise=1 targ v(c1) val=0.9 rise=1
+meas tran d2 trig v(clkb) val=0.9 rise=1 targ v(c2) val=0.9 rise=1
+meas tran d3 trig v(clkb) val=0.9 rise=1 targ v(c3) val=0.9 rise=1
+meas tran d4 trig v(clkb) val=0.9 rise=1 targ v(c4) val=0.9 rise=1
+
+set wr_singlescale
+wrdata carry_delay_sch.txt v(clkb) v(c1) v(c2) v(c3) v(c4)
+.endc
+.end

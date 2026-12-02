@@ -1,0 +1,22 @@
+[dumpfile] "sum_bit.vcd"
+[size] 1700 331
+[sst_expanded] 0
+[signals_width] 260
+[timestart] 600000
+*-18.979016 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+-p = 1, so s = ~c
+@d0020
+sum_bit.c
+@20000
+-
+-
+@d0020
+sum_bit.s_sch
+@20000
+-
+-
+@d0020
+sum_bit.s_lay
+@20000
+-
+-

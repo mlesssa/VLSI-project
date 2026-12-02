@@ -1,0 +1,57 @@
+* NGSPICE file created from sum_bit_dn.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt sum_bit_dn p np c s gnd vdd
+M1000 gnd c a_14_8# Gnd nfet w=0.72u l=0.18u
++  ad=0.7452p pd=2.7u as=0.5832p ps=3.06u
+M1001 a_14_8# c vdd vdd pfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.9315p ps=3.06u
+M1002 a_41_8# c gnd Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=0.7452p ps=2.7u
+M1003 vdd c a_30_194# vdd pfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.458p ps=5.22u
+M1004 vdd p a_30_194# vdd pfet w=1.8u l=0.18u
++  ad=0.9315p pd=3.06u as=1.134p ps=3.06u
+M1005 s p a_41_8# Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=0.9072p ps=2.7u
+M1006 a_73_8# np s Gnd nfet w=1.44u l=0.18u
++  ad=0.9072p pd=2.7u as=0.9072p ps=2.7u
+M1007 gnd a_14_8# a_73_8# Gnd nfet w=1.44u l=0.18u
++  ad=1.1664p pd=4.5u as=0.9072p ps=2.7u
+M1008 a_30_194# a_14_8# s vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.134p ps=3.06u
+M1009 s np a_30_194# vdd pfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+C0 p gnd 0.002716f
+C1 a_14_8# np 0.026935f
+C2 c a_30_194# 1.17062f
+C3 a_14_8# p 0.023157f
+C4 vdd a_30_194# 0.118108f
+C5 p np 0.020813f
+C6 s c 0.013758f
+C7 s vdd 0.039332f
+C8 s gnd 0.043181f
+C9 a_14_8# a_30_194# 1.15315f
+C10 gnd a_73_8# 0.041465f
+C11 np a_30_194# 1.16993f
+C12 a_14_8# s 1.26889f
+C13 p a_30_194# 1.16234f
+C14 s np 1.87828f
+C15 gnd a_41_8# 0.041465f
+C16 p s 0.62774f
+C17 np a_73_8# 0.001999f
+C18 c vdd 0.060766f
+C19 gnd c 0.007112f
+C20 a_14_8# c 1.9211f
+C21 p a_41_8# 2.49e-19
+C22 s a_30_194# 0.114043f
+C23 c np 0.014244f
+C24 a_14_8# vdd 0.042086f
+C25 a_14_8# gnd 0.042842f
+C26 p c 0.014244f
+C27 np vdd 0.030247f
+C28 gnd np 0.002716f
+C29 p vdd 0.030866f
+.ends
+

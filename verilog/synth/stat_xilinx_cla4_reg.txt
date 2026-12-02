@@ -1,0 +1,22 @@
+
+9. Printing statistics.
+
+=== cla4_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+       52 wire bits
+       17 public wires
+       41 public wire bits
+        6 ports
+       15 port bits
+       42 cells
+        6   $scopeinfo
+        1   BUFG
+       14   FDRE
+       10   IBUF
+        2   LUT3
+        4   LUT5
+        5   OBUF
+

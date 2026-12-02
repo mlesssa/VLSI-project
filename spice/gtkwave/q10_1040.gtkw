@@ -1,0 +1,31 @@
+[dumpfile] "q10_1040.vcd"
+[size] 1700 331
+[sst_expanded] 0
+[signals_width] 260
+[timestart] 0
+*-21.210701 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+@d0020
+cla4_top.clk
+@20000
+-carry in (pin, before the input flop)
+@d0020
+cla4_top.ci
+@20000
+-outputs after the output flops
+@d0020
+cla4_top.S0
+@20000
+@d0020
+cla4_top.S1
+@20000
+@d0020
+cla4_top.S2
+@20000
+@d0020
+cla4_top.S3
+@20000
+@d0020
+cla4_top.COUT
+@20000
+@24
+cla4_top.COUT_S[4:0]

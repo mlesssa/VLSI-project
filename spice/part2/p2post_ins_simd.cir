@@ -1,0 +1,89 @@
+* Melissa_Pereira-2025112001 Part II simd mode 0
+.include TSMC_180nm.txt
+.include cells_p2_post.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Vclk clk_in gnd pulse(0 1.8 0 3.000e-11 3.000e-11 1.4700e-09 3.0000e-09)
+Xfork clk_in clk clkb vddf clkfork
+Vfork vddf gnd 1.8
+Xfa0 ai0 clk a0 tspc_dff
+Xfb0 bi0 clk b0 tspc_dff
+Xfa1 ai1 clk a1 tspc_dff
+Xfb1 bi1 clk b1 tspc_dff
+Xfa2 ai2 clk a2 tspc_dff
+Xfb2 bi2 clk b2 tspc_dff
+Xfa3 ai3 clk a3 tspc_dff
+Xfb3 bi3 clk b3 tspc_dff
+Xfa4 ai4 clk a4 tspc_dff
+Xfb4 bi4 clk b4 tspc_dff
+Xfa5 ai5 clk a5 tspc_dff
+Xfb5 bi5 clk b5 tspc_dff
+Xfa6 ai6 clk a6 tspc_dff
+Xfb6 bi6 clk b6 tspc_dff
+Xfa7 ai7 clk a7 tspc_dff
+Xfb7 bi7 clk b7 tspc_dff
+Xfc ci clk c0 tspc_dff
+Xpg0 a0 b0 g0 t0 p0 np0 pg_bit
+Xpg1 a1 b1 g1 t1 p1 np1 pg_bit
+Xpg2 a2 b2 g2 t2 p2 np2 pg_bit
+Xpg3 a3 b3 g3 t3 p3 np3 pg_bit
+Xpg4 a4 b4 g4 t4 p4 np4 pg_bit
+Xpg5 a5 b5 g5 t5 p5 np5 pg_bit
+Xpg6 a6 b6 g6 t6 p6 np6 pg_bit
+Xpg7 a7 b7 g7 t7 p7 np7 pg_bit
+Vmode mode gnd 0.0
+Xcl0 g0 g1 g2 g3 t0 t1 t2 t3 c0 clkb c1 c2 c3 c4 carry_dom
+Xgate c4 mode cg carry_gate
+Xcl1 g4 g5 g6 g7 t4 t5 t6 t7 cg clkb c5 c6 c7 c8 carry_dom
+Xs0 p0 np0 c0 sum0 sum_bit
+Xfs0 sum0 clk S0 tspc_dff
+Xld0 S0 ld0 inv_load
+Xs1 p1 np1 c1 sum1 sum_bit
+Xfs1 sum1 clk S1 tspc_dff
+Xld1 S1 ld1 inv_load
+Xs2 p2 np2 c2 sum2 sum_bit
+Xfs2 sum2 clk S2 tspc_dff
+Xld2 S2 ld2 inv_load
+Xs3 p3 np3 c3 sum3 sum_bit
+Xfs3 sum3 clk S3 tspc_dff
+Xld3 S3 ld3 inv_load
+Xs4 p4 np4 cg sum4 sum_bit
+Xfs4 sum4 clk S4 tspc_dff
+Xld4 S4 ld4 inv_load
+Xs5 p5 np5 c5 sum5 sum_bit
+Xfs5 sum5 clk S5 tspc_dff
+Xld5 S5 ld5 inv_load
+Xs6 p6 np6 c6 sum6 sum_bit
+Xfs6 sum6 clk S6 tspc_dff
+Xld6 S6 ld6 inv_load
+Xs7 p7 np7 c7 sum7 sum_bit
+Xfs7 sum7 clk S7 tspc_dff
+Xld7 S7 ld7 inv_load
+Xfco c8 clk COUT tspc_dff
+Xldc COUT ldc inv_min
+Xfcl c4 clk COUTLO tspc_dff
+Xldl COUTLO ldl inv_min
+Vai0 ai0 gnd pwl(0 0)
+Vai1 ai1 gnd pwl(0 0)
+Vai2 ai2 gnd pwl(0 0)
+Vai3 ai3 gnd pwl(0 0)
+Vai4 ai4 gnd pwl(0 0)
+Vai5 ai5 gnd pwl(0 0)
+Vai6 ai6 gnd pwl(0 0)
+Vai7 ai7 gnd pwl(0 0)
+Vbi0 bi0 gnd pwl(0 0)
+Vbi1 bi1 gnd pwl(0 0)
+Vbi2 bi2 gnd pwl(0 0)
+Vbi3 bi3 gnd pwl(0 0)
+Vbi4 bi4 gnd pwl(0 0)
+Vbi5 bi5 gnd pwl(0 0)
+Vbi6 bi6 gnd pwl(0 0)
+Vbi7 bi7 gnd pwl(0 0)
+Vci ci gnd pwl(0 0)
+.control
+tran 2p 1.2000e-08
+meas tran dclk trig v(clk_in) val=0.9 rise=2 targ v(clk) val=0.9 rise=2
+meas tran sk trig v(clk) val=0.9 rise=2 targ v(clkb) val=0.9 fall=2
+meas tran trc trig v(clk) val=0.36 rise=2 targ v(clk) val=1.44 rise=2
+.endc
+.end

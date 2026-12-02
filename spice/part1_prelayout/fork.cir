@@ -1,0 +1,21 @@
+* Melissa_Pereira-2025112001 fork (schematic)
+.include TSMC_180nm.txt
+.include cells.sub
+.global gnd vdd
+Vdd vdd gnd 1.8
+Xfork clk_in clk clkb vddf clkfork
+Vf vddf gnd 1.8
+Vclk clk_in gnd pulse(0 1.8 0.2n 30p 30p 4.7000e-10 1.0000e-09)
+Cc clk 0 0.15p
+Cb clkb 0 0.15p
+
+.control
+tran 1p 3n
+meas tran dclk trig v(clk_in) val=0.9 rise=2 targ v(clk) val=0.9 rise=2
+meas tran dclkb trig v(clk_in) val=0.9 rise=2 targ v(clkb) val=0.9 fall=2
+meas tran dclk_f trig v(clk_in) val=0.9 fall=2 targ v(clk) val=0.9 fall=2
+meas tran dclkb_r trig v(clk_in) val=0.9 fall=2 targ v(clkb) val=0.9 rise=2
+set wr_singlescale
+wrdata fork_sch.txt v(clk_in) v(clk) v(clkb)
+.endc
+.end

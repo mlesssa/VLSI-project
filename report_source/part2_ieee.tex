@@ -1,0 +1,93 @@
+\section{SIMD-Reconfigurable 8-bit Adder}\label{sec:part2}
+\subsection{Architecture}
+The SIMD adder uses two copies of the 4-bit CLA, CLA0 for bits 0--3 and CLA1 for bits 4--7. The carry out of CLA0 reaches CLA1 through a carry-gating cell,
+\begin{equation}
+c_{in,CLA1} = c_4\cdot\overline{\mathrm{SIMD\_MODE}} .
+\end{equation}
+With SIMD\_MODE $=0$ the carry ripples from CLA0 into CLA1 and the circuit is one 8-bit adder. With SIMD\_MODE $=1$ the carry into CLA1 is forced to 0 and there are two independent 4-bit adders: $S_3..S_0$ with \code{cout\_lo} $=c_4$, and $S_7..S_4$ with \code{cout} $=c_8$. There are 17 input flip-flops (with $C_{in}$) and 10 output flip-flops, and each sum bit drives the $20\lambda/10\lambda$ load.
+
+The reference is a direct 8-bit domino CLA built from the same cells and sizes with no gating cell. It extends the look-ahead with a third level: $c_5$ to $c_8$ come from the 4-bit group terms $G_{74}$, $P_{74}$ and $c_4$, still with at most three nMOS in series plus the foot. It has 18 domino gates.
+
+\subsection{Carry-Gating Cell}
+The gating cell is a static AND with an inverted mode input: an inverter makes $\overline{\mathrm{SIMD\_MODE}}$, a NAND2 combines it with $c_4$ and an inverter drives the gated carry. It has 8 transistors ($W_n/W_p=8/10$, NAND series nMOS $16\lambda$). A static gate is safe in front of CLA1's domino gates: the mode input does not change during operation, and $c_4$ only rises during evaluation, so the AND output also only rises. The netlist is the \code{carry\_gate} subcircuit in \code{magic/part2/} of the submission. The layout is DRC clean (Fig.~\ref{fig:gatelay}) and the extracted netlist has the same 8 transistors.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.75\columnwidth]{mag_carry_gate.png}
+\caption{MAGIC layout of the carry-gating cell ($120\times103\,\lambda$).}
+\label{fig:gatelay}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Carry-gating cell, $c_4\to$ gated carry, SIMD\_MODE $=0$, minimum-inverter load}
+\label{tab:gate}
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+ & Schematic & Post-layout\\
+\midrule
+$\tp{pLH}$ & 66.2\,ps & 81.4\,ps\\
+$\tp{pHL}$ & 83.0\,ps & 102.2\,ps\\
+Output, SIMD\_MODE $=1$ & -- & $\le12$\,mV\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Simulation Method}
+I first checked both 8-bit circuits for function at 3\,ns with 32 vectors (the brief's vector, full-propagation cases, $3C+1F$, $88+88+1$, $FF+FF+1$ and random ones; in mode 1 the expected result is per nibble). There are no errors in the baseline or in either mode. $T_{min}$ is found by bisection at 50\,\% duty, as in Part I. The delay uses $A=\mathrm{FF}$, $B=00$, $C_{in}$ $0\to1$, measured as in Part I from the rising \code{clkb} edge to $S_7$ at its output flip-flop, the same for both circuits. In mode 1 $S_7$ does not change, so I give the slowest output that does, $S_3$. Power is the average over 10 cycles of the same vector at one common period (the slowest $T_{min}$, so every case works), with core and fork measured separately.
+
+The clock fork is the one from Part I and was not resized for the larger 8-bit load (insertion delay 338\,ps baseline, 341\,ps SIMD). It is the same for both circuits, so the comparison is fair, but all absolute $T_{min}$ values would improve with a bigger fork.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.72\textwidth]{gtks_p2_waves.png}
+\caption{Schematic waveforms for $A=\mathrm{FF}$, $B=00$ and toggling $C_{in}$. Baseline: $c_8$ follows $c_4$ after one domino stage. Mode 0: the gated carry follows $c_4$ and $S_7$ falls later than in the baseline. Mode 1: the gated carry stays 0, so $S_7$ and $c_8$ do not change while $S_3$ and $c_4$ still toggle. SPICE outputs drawn as digital levels, thresholded at $V_{DD}/2=0.9$\,V.}
+\label{fig:p2wave}
+\end{figure*}
+
+\subsection{Full-Chip Layout and Results}
+Both 8-bit adders were laid out as complete chips with an 8-bit version of the floorplan (Fig.~\ref{fig:simdlay}): row A has the 17 input flip-flops, eight P/G bits and the fork, row B the carry blocks, gating cell, sum bits and output flip-flops. Both chips are DRC clean, were extracted with all wiring, and give correct results in every mode. The SIMD chip is $6910\times558\,\lambda$ ($622\times50\,\mu$m, 890 devices, 1905\,fF); the baseline is $6910\times855\,\lambda$ ($622\times77\,\mu$m, 878 devices, 2694\,fF), taller because its large 8-bit carry block has many pins and needs a wider routing channel.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{final_magic_8bit_1_crop.png}\\[6pt]
+\includegraphics[width=0.86\textwidth]{final_magic_8bit_2_crop.png}
+\caption{Final MAGIC layout of the SIMD 8-bit adder (\texttt{simd8\_top}), DRC clean, shown in two parts: left half (top) and right half (bottom).}
+\label{fig:simdlay}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Part II results, extracted full chips (post-layout)}
+\label{tab:p2full}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+ & $T_{min}$ (ps) & $\tp{pd}$ (ps) & $P_{avg}$ (mW)\\
+\midrule
+Baseline & 2291 & 886 ($S_7$) & 6.70\\
+SIMD mode 0 & 2178 & 960 ($S_7$) & 5.82\\
+SIMD mode 1 & 1222 & 424 ($S_3$) & 4.90\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Penalty of the SIMD adder in mode 0 against the baseline}
+\label{tab:p2pen}
+\centering\small
+\begin{tabular}{lc}
+\toprule
+ & Full chip, post-layout\\
+\midrule
+Delay $\tp{pd}$ to $S_7$ & $+74$\,ps ($+8.4$\,\%)\\
+Power & $-13.1$\,\%\\
+EDP $=P_{avg}\tp{pd}^2$ & $+2.1$\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the path of the brief the SIMD adder takes 960\,ps to reach $S_7$ in mode 0 against 886\,ps for the baseline: a penalty of 74\,ps ($+8.4$\,\%). Its power is $13.1$\,\% lower and the EDP only $2.1$\,\% higher (Table~\ref{tab:p2pen}). In mode 1 the slowest changing output ($S_3$) takes 424\,ps. The penalty is much larger in the schematic ($+33.5$\,\%) than in the full chip because the baseline's carry network is one large 18-gate cell with long wires, so its $c_4$ takes 492\,ps against 363\,ps in the SIMD adder's compact 4-bit blocks. This also makes the SIMD chip 35\,\% smaller, with 29\,\% less wire capacitance and a shorter $T_{min}$ (2178 against 2291\,ps). $T_{min}$ depends on the worst of all vectors and outputs, not only on the brief's path.
+
+\subsection{Discussion}
+In mode 0 the worst path goes through CLA0 to $c_4$, then the two static stages of the gating cell, and into CLA1 as $c_0$. In the baseline $c_4$ goes straight into one level-3 gate ($c_8=G_{74}+P_{74}c_4$) with a stack of only two nMOS. In CLA1 the gated carry meets a three-high stack and also drives four domino gates and a sum bit. The schematic penalty therefore has three parts: the two static stages, the taller stack and the larger load. It is far above the 2.7\,\% that Li and Huang report for a 64-bit adder \cite{li}, because here the carry out of the lower half is a large share of the whole path. As the domino evaluates only in the low clock phase, each extra picosecond costs about two picoseconds of period at 50\,\% duty. In mode 1 the carry never crosses into CLA1, so the critical path is only four bits long. A way to cut the penalty would be to fold the gate into CLA1's domino gates as one extra series nMOS driven by $\overline{\mathrm{SIMD\_MODE}}$, removing the two static stages. I did not try it.

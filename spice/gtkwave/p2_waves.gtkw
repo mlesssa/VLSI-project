@@ -1,0 +1,49 @@
+[dumpfile] "p2_waves.vcd"
+[size] 1700 478
+[sst_expanded] 0
+[signals_width] 260
+@d0020
+simd8.clkb
+@20000
+-baseline 8-bit CLA
+@d0020
+simd8.base_c4
+@20000
+@d0020
+simd8.base_c8
+@20000
+@d0020
+simd8.base_S7
+@20000
+-SIMD adder, mode 0 (8-bit)
+@d0020
+simd8.m0_c4
+@20000
+@d0020
+simd8.m0_gated
+@20000
+@d0020
+simd8.m0_S3
+@20000
+@d0020
+simd8.m0_S7
+@20000
+@d0020
+simd8.m0_c8
+@20000
+-SIMD adder, mode 1 (2 x 4-bit)
+@d0020
+simd8.m1_c4
+@20000
+@d0020
+simd8.m1_gated
+@20000
+@d0020
+simd8.m1_S3
+@20000
+@d0020
+simd8.m1_S7
+@20000
+@d0020
+simd8.m1_c8
+@20000

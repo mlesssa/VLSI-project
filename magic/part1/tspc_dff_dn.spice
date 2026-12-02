@@ -1,0 +1,67 @@
+* NGSPICE file created from tspc_dff_dn.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tspc_dff_dn d clk q gnd vdd
+M1000 q a_78_8# gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.729p pd=3.42u as=0.9315p ps=3.06u
+M1001 gnd d a_14_8# Gnd nfet w=0.9u l=0.18u
++  ad=0.9315p pd=3.06u as=0.729p ps=3.42u
+M1002 vdd clk a_57_8# vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.2474p ps=3.24u
+M1003 a_41_8# clk gnd Gnd nfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=0.9315p ps=3.06u
+M1004 a_14_194# clk a_14_8# vdd pfet w=1.98u l=0.18u
++  ad=1.6038p pd=5.58u as=1.2474p ps=3.24u
+M1005 vdd a_78_8# q vdd pfet w=1.98u l=0.18u
++  ad=1.6038p pd=5.58u as=1.2474p ps=3.24u
+M1006 a_57_8# clk vdd vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.2474p ps=3.24u
+M1007 a_57_8# a_14_8# a_41_8# Gnd nfet w=1.8u l=0.18u
++  ad=1.458p pd=5.22u as=1.134p ps=3.06u
+M1008 a_14_8# clk a_14_194# vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.6038p ps=5.58u
+M1009 q a_78_8# vdd vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.2474p ps=3.24u
+M1010 a_89_8# a_57_8# a_78_8# Gnd nfet w=1.8u l=0.18u
++  ad=1.134p pd=3.06u as=1.458p ps=5.22u
+M1011 vdd d a_14_194# vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.2474p ps=3.24u
+M1012 vdd a_57_8# a_78_8# vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.2474p ps=3.24u
+M1013 a_14_194# d vdd vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.6038p ps=5.58u
+M1014 gnd clk a_89_8# Gnd nfet w=1.8u l=0.18u
++  ad=0.9315p pd=3.06u as=1.134p ps=3.06u
+M1015 a_78_8# a_57_8# vdd vdd pfet w=1.98u l=0.18u
++  ad=1.2474p pd=3.24u as=1.2474p ps=3.24u
+C0 vdd d 0.062057f
+C1 a_14_194# a_14_8# 0.007686f
+C2 a_57_8# a_14_8# 0.131392f
+C3 a_57_8# a_14_194# 0.05481f
+C4 a_57_8# a_78_8# 3.22245f
+C5 vdd q 0.053192f
+C6 clk d 0.261532f
+C7 a_41_8# gnd 0.041465f
+C8 a_14_8# gnd 0.042239f
+C9 a_78_8# gnd 0.044049f
+C10 a_57_8# gnd 0.042239f
+C11 a_14_8# vdd 0.053192f
+C12 a_14_194# vdd 0.159573f
+C13 a_78_8# vdd 0.115249f
+C14 a_57_8# vdd 0.115249f
+C15 a_41_8# clk 0.002499f
+C16 a_14_8# clk 2.72906f
+C17 a_14_194# clk 2.44067f
+C18 a_78_8# clk 0.008454f
+C19 a_57_8# clk 2.51935f
+C20 a_14_8# d 0.596205f
+C21 a_14_194# d 2.76059f
+C22 a_89_8# gnd 0.041465f
+C23 a_78_8# q 3.22955f
+C24 clk gnd 0.00529f
+C25 d gnd 0.00615f
+C26 vdd clk 0.122875f
+C27 q gnd 0.04318f
+.ends
+

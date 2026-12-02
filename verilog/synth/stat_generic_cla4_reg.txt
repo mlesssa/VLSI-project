@@ -1,0 +1,22 @@
+
+11. Printing statistics.
+
+=== cla4_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       52 wires
+       97 wire bits
+       32 public wires
+       77 public wire bits
+        6 ports
+       15 port bits
+       45 cells
+        5   $_AND_
+       14   $_DFF_P_
+        1   $_MUX_
+       11   $_NAND_
+        5   $_OR_
+        3   $_XNOR_
+        6   $scopeinfo
+
